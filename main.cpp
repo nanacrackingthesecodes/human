@@ -1,0 +1,59 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Human  
+{
+protected:
+    string name;
+    int age;
+public:
+    Human() { age = 0; }
+    Human(string n, int a)
+    {
+        name = n;
+        age = a;
+    }
+    void Print()
+    {
+        cout << "Name: " << name << "\tAge: " << age << endl;
+    }
+};
+class Student : public Human
+{
+    int year;
+    double Average;
+public:
+    Student() {}
+    Student(string n, int a, int y, double Av)
+    {
+        name = n;
+        age = a;
+        year = y;
+        Average = Av;
+    }
+    void Print()
+    {
+        Human::Print();
+        cout << "Year: " << year << "\tAverage: " << Average << endl;
+    }
+};
+class Teacher : public Human
+{
+    string subject;
+    int experience;
+    double salary;
+public:
+    Teacher() {}
+    Teacher(string n, int a, string subj, int exp, double sal)
+    {
+        name = n;
+        age = a;
+        subject = subj;
+        experience = exp;
+        salary = sal;
+    }
+
+    void Print()
+    {
+        Human::Print
